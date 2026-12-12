@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-1559 base fee one-step update: exact sign, fixed-point, sharp bound and monotonicity law",
+  "claim": "For the EIP-1559 parent-block update with sequential integer divisions (divide by target, then by 8), 0<target and gasUsed<=2*target: next>b iff gasUsed>target (the max-1 term makes every above-target block strictly raise the fee, even for b<8); next<=b iff gasUsed<=target; next=b iff gasUsed=target or (gasUsed<target and b*(target-gasUsed)<8*target); sharp bound b-b/8<=next<=b+max 1 (b/8) with both ends and the max-1 end attained; next is monotone nondecreasing in gasUsed. Core-only Lean 4.36, no sorry.",
+  "novelty": "One-step exact characterization with the asymmetric fixed-point criterion and sharp max-1 bound. Distinct from multi-block base-fee decay and effective-gas-price cap results on this ledger: those compose or price this step, they do not state its sign/fixed-point/monotonicity law.",
+  "prior_art": [
+    {
+      "reference": "https://eips.ethereum.org/EIPS/eip-1559",
+      "relationship": "EIP-1559 base-fee update specification formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/642",
+      "relationship": "Open multi-block base-fee decay result; this is the one-step law it composes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/941",
+      "relationship": "Open effective-gas-price cap defect; different quantity (price cap, not update step)."
+    }
+  ],
+  "research_direction": "Ethereum EL gas-market update laws (EIP-1559) for PQ-era fee accounting",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eips.ethereum.org/EIPS/eip-1559",
+        "title": "EIP-1559: Fee market change for ETH 1.0 chain",
+        "authors": [
+          "Vitalik Buterin",
+          "Eric Conner",
+          "Rick Dudley",
+          "Matthew Slipper",
+          "Ian Norden",
+          "Abdelhamid Bakhta"
+        ],
+        "relationship": "Defines the base-fee update rule whose one-step law is proved."
+      }
+    ],
+    "discovery_basis": "Track open PRs (100 newest) and title search for 1559/baseFee/base-fee scanned 2026-12-12: only PR #642 (multi-block decay) and #941 (price cap) match; no one-step sign/fixed-point law found. Internal lemmas inside credited bundles cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/eip1559-basefee-step-exact.json",
+    "reproduce": "Run pnp check research/submissions/eip1559-basefee-step-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+  },
+  "limitations": "One-step law only, in the stated integer model (target=parentGasLimit/2 abstracted as target, gasUsed<=2*target). No multi-block, blob-fee, or effective-price claim. Standard EIP-1559 facts; novelty is the exact formal characterization."
+}
