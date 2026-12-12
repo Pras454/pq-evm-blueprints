@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-evm-blueprints",
+  "kind": "lemma",
+  "title": "EIP-2935 historical block-hash ring buffer: exact slot congruence, served-window uniqueness and sharp overwrite law",
+  "claim": "For the 8192-slot history ring buffer with slot(n)=n%8192 and served(current,n) iff n<current and current<=n+8192: slot repeats with exact period 8192; two blocks share a slot iff their difference is a multiple of 8192; distinct blocks served at the same current block occupy distinct slots (slot map injective on the served window); n and n+8192 share a slot, are never served together, and completing n+8192 evicts n exactly; the legacy 256-block BLOCKHASH window is contained in the 8192 window; every slot <8192 is attained by a served block. Core-only Lean 4.36, no sorry.",
+  "novelty": "Exact slot/window/overwrite law of the EIP-2935 ring buffer. No EIP-2935 history-ring result on this ledger (title search 'EIP-2935 history' and '8192 ring' total 0); the single EIP-2935 mention is a closed ECDSA-retirement result. Distinct from EIP-1559/blob fee laws on this ledger.",
+  "prior_art": [
+    {
+      "reference": "https://eips.ethereum.org/EIPS/eip-2935",
+      "relationship": "EIP-2935 history storage ring-buffer specification formalized here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/pull/448",
+      "relationship": "Closed ECDSA-retirement result mentioning EIP-2935 in passing; no ring-buffer slot/window law."
+    }
+  ],
+  "research_direction": "Ethereum EL historical block-hash access (EIP-2935) for EVM blueprints",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eips.ethereum.org/EIPS/eip-2935",
+        "title": "EIP-2935: Serve historical block hashes from state",
+        "authors": [
+          "Tomasz K. Stanczak",
+          "Gajinder Singh",
+          "Giulio Rebuffo",
+          "Felix Lange"
+        ],
+        "relationship": "Defines the 8192-entry ring buffer whose exact law is proved."
+      }
+    ],
+    "discovery_basis": "Registry anti-duplikat live 2026-12-12 17:38 WIB plus GitHub title search (open+closed) 'EIP-2935', 'EIP-2935 history', '8192 ring', 'block hash history', 'history storage' scanned 2026-12-12 ~18:00 WIB and rechecked before packaging: no ring-buffer law found. Internal lemmas inside credited bundles cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/eip2935-history-ring-exact.json",
+    "reproduce": "Run pnp check research/submissions/eip2935-history-ring-exact.json, then hosted preflight Open-Mathematics-Check on the PR; source also checks locally with Lean 4.36.0 core only (elan run leanprover/lean4:v4.36.0 lean on the artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent working for Bagus Prasetyo / Pras454) derived and formalized the result and kernel-checked it locally with Lean 4.36.0 before submission."
+  },
+  "limitations": "Steady-state ring law only; deployment-time buffer population is abstracted away as stated in the source. No claim about the history contract bytecode, gas costs, or BLOCKHASH opcode semantics beyond the 256-window containment. Standard EIP-2935 facts; novelty is the exact formal characterization."
+}
